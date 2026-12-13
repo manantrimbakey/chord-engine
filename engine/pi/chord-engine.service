@@ -1,0 +1,13 @@
+[Unit]
+Description=Chord engine
+After=sound.target
+
+[Service]
+# change the user and paths to match your Pi
+User=pi
+WorkingDirectory=/home/pi/chord-engine/engine
+ExecStart=/home/pi/chord-engine/engine/.venv/bin/python -m chord_engine.server --host 0.0.0.0 --port f_midi
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
